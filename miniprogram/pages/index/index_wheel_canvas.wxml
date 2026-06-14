@@ -1,0 +1,19 @@
+      <view wx:if="{{!wheelResult}}" class="wheel-container">
+        <!-- Canvas 转盘 -->
+        <view class="wheel-wrapper">
+          <view class="wheel-canvas-wrapper" style="transform: rotate({{wheelRotation}}deg); transition: transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);">
+            <canvas canvas-id="wheelCanvas" id="wheelCanvas" class="wheel-canvas"></canvas>
+          </view>
+
+          <!-- 指针 -->
+          <view class="wheel-pointer"></view>
+        </view>
+
+        <button
+          class="btn-primary wheel-spin-btn"
+          disabled="{{loading}}"
+          bindtap="onSpinWheel"
+        >
+          {{loading ? '转盘旋转中...' : '开始抽取'}}
+        </button>
+      </view>

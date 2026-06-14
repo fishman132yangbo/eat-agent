@@ -1,0 +1,271 @@
+/* pages/index/index.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #F5F5F5;
+}
+
+/* 消息列表 */
+.messages {
+  flex: 1;
+  padding: 20rpx;
+  overflow-y: auto;
+}
+
+.message-item {
+  margin-bottom: 24rpx;
+}
+
+.message-user {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.message-bot {
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.user-bubble {
+  background-color: #FF6B6B;
+  color: #fff;
+}
+
+.bot-bubble {
+  background-color: #fff;
+  color: #333;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 推荐卡片 */
+.restaurant-card {
+  max-width: 90%;
+  margin-top: 16rpx;
+}
+
+.restaurant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.restaurant-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.restaurant-rating {
+  display: flex;
+  align-items: center;
+}
+
+.rating-icon {
+  color: #FFD700;
+  margin-right: 8rpx;
+}
+
+.rating-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.restaurant-info {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.restaurant-reason {
+  font-size: 24rpx;
+  color: #333;
+  background-color: #E3F2FD;
+  padding: 16rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.restaurant-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+/* 消息操作按钮 */
+.message-actions {
+  margin-top: 16rpx;
+}
+
+.action-btn-small {
+  padding: 12rpx 32rpx;
+  font-size: 28rpx;
+}
+
+/* 输入框 */
+.input-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx;
+  background-color: #fff;
+  border-top: 1rpx solid #E0E0E0;
+}
+
+.input-field {
+  flex: 1;
+  height: 72rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+}
+
+.send-btn {
+  width: 140rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+/* 转盘弹窗 */
+.wheel-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.wheel-content {
+  position: relative;
+  width: 90%;
+  max-width: 600rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+  z-index: 1001;
+}
+
+.wheel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.wheel-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.wheel-close {
+  font-size: 60rpx;
+  color: #999;
+  line-height: 1;
+}
+
+/* 转盘容器 */
+.wheel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wheel-wrapper {
+  position: relative;
+  width: 500rpx;
+  height: 500rpx;
+  margin: 40rpx 0;
+}
+
+.wheel-canvas-wrapper {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  transition: transform 3.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.wheel-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: 50%;
+  right: -50rpx;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 30rpx solid transparent;
+  border-bottom: 30rpx solid transparent;
+  border-right: 50rpx solid #FF6B6B;
+  z-index: 10;
+  filter: drop-shadow(-4rpx 0 8rpx rgba(0,0,0,0.3));
+}
+
+.wheel-spin-btn {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+/* 转盘结果 */
+.wheel-result {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.result-title {
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 24rpx;
+}
+
+.wheel-result .restaurant-card {
+  width: 100%;
+  margin-top: 0;
+  margin-bottom: 24rpx;
+}
+
+.wheel-result .wheel-spin-btn {
+  margin-top: 16rpx;
+}
