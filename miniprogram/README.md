@@ -53,7 +53,7 @@ miniprogram/
 
 ```javascript
 globalData: {
-  apiUrl: 'http://192.168.3.23:8000', // 改为你的后端地址
+  apiUrl: 'http://192.168.8.199:8000', // 改为你的后端地址
   // 生产环境必须使用 HTTPS
 }
 ```
@@ -159,7 +159,7 @@ python main.py
 - 未开启"不校验合法域名"
 
 **解决**：
-- 检查后端是否运行：`curl http://192.168.3.23:8000/health`
+- 检查后端是否运行：`curl http://192.168.8.199:8000/health`
 - 检查 `app.js` 中的 `apiUrl` 配置
 - 开发者工具 → 详情 → 勾选"不校验合法域名..."
 

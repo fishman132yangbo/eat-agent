@@ -13,8 +13,10 @@ class RecommendRequest(BaseModel):
     keyword: str
     lat: float
     lng: float
-    session_id: str
-    exclude_ids: Optional[List[str]] = None
+    session_id: Optional[str] = None  # 可选，如果没有则创建新 session
+    user_id: Optional[str] = None  # 可选，用于创建 session
+    conversation_id: Optional[str] = None  # 可选，用于关联对话
+    exclude_ids: Optional[List[str]] = None  # 已废弃，保留向后兼容
 
 
 class Restaurant(BaseModel):
@@ -29,6 +31,7 @@ class Restaurant(BaseModel):
 
 class RecommendationResponse(BaseModel):
     restaurant: Restaurant
+    session_id: str  # 返回 session_id 供客户端后续使用
 
 
 class QuestionResponse(BaseModel):

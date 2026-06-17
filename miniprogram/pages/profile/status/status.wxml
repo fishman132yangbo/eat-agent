@@ -1,0 +1,96 @@
+<!-- 健康目标设置页 -->
+<view class="status-container">
+  <!-- 当前状态显示 -->
+  <view wx:if="{{currentStatus && currentStatus.health_goal}}" class="current-status">
+    <view class="status-card">
+      <view class="status-icon">🎯</view>
+      <view class="status-info">
+        <text class="status-goal">{{currentStatus.health_goal}}</text>
+        <text class="status-time">
+          <block wx:if="{{daysRemaining > 0}}">还剩 {{daysRemaining}} 天</block>
+          <block wx:elif="{{daysRemaining === 0}}">今天到期</block>
+          <block wx:else>已过期 {{-daysRemaining}} 天</block>
+        </text>
+      </view>
+      <text class="clear-btn" bindtap="clearStatus">清除</text>
+    </view>
+  </view>
+
+  <!-- 健康目标选择 -->
+  <view class="section">
+    <view class="section-title">选择健康目标</view>
+    <view class="goal-list">
+      <view
+        wx:for="{{healthGoals}}"
+        wx:key="value"
+        class="goal-item {{selectedGoal === item.value ? 'selected' : ''}}"
+        bindtap="selectGoal"
+        data-goal="{{item.value}}"
+      >
+        <text class="goal-emoji">{{item.emoji}}</text>
+        <text class="goal-name">{{item.label}}</text>
+        <text wx:if="{{selectedGoal === item.value}}" class="check-icon">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 饮食限制 -->
+  <view class="section">
+    <view class="section-title">饮食限制（可多选）</view>
+    <view class="restriction-list">
+      <view
+        wx:for="{{dietRestrictions}}"
+        wx:key="*this"
+        class="restriction-item {{selectedRestrictions.includes(item) ? 'selected' : ''}}"
+        bindtap="toggleRestriction"
+        data-restriction="{{item}}"
+      >
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 持续时间 -->
+  <view class="section">
+    <view class="section-title">持续时间</view>
+    <view class="duration-list">
+      <view
+        wx:for="{{durations}}"
+        wx:key="value"
+        class="duration-item {{selectedDuration === item.value ? 'selected' : ''}}"
+        bindtap="selectDuration"
+        data-duration="{{item.value}}"
+      >
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="section">
+    <view class="section-title">备注（可选）</view>
+    <textarea
+      class="note-input"
+      placeholder="添加一些备注，比如你的目标体重..."
+      value="{{note}}"
+      bindinput="onNoteInput"
+      maxlength="200"
+    ></textarea>
+    <text class="note-count">{{note.length}}/200</text>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="button-group">
+    <button class="save-btn" bindtap="saveStatus" disabled="{{!selectedGoal || saving}}">
+      {{saving ? '保存中...' : '保存设置'}}
+    </button>
+  </view>
+
+  <!-- 说明 -->
+  <view class="tips">
+    <text class="tips-title">💡 说明</text>
+    <text class="tips-text">• 设置健康目标后，推荐会优先考虑符合目标的餐厅</text>
+    <text class="tips-text">• 这是临时状态，到期后会自动清除</text>
+    <text class="tips-text">• 你的口味偏好（喜欢/不吃）优先级更高</text>
+  </view>
+</view>

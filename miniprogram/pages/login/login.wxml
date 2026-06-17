@@ -1,0 +1,47 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="logo">🍜</view>
+    <view class="title">今天吃什么</view>
+    <view class="subtitle">AI 帮你决定每一餐</view>
+  </view>
+
+  <view class="features">
+    <view class="feature-item">
+      <view class="feature-icon">🎯</view>
+      <view class="feature-text">3秒解决吃饭决策</view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon">📍</view>
+      <view class="feature-text">基于位置推荐附近餐厅</view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon">🤖</view>
+      <view class="feature-text">智能对话理解你的口味</view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon">💪</view>
+      <view class="feature-text">支持健康目标驱动推荐</view>
+    </view>
+  </view>
+
+  <view class="login-section">
+    <button
+      class="login-btn"
+      wx:if="{{!loading}}"
+      bindtap="onLogin"
+      type="primary"
+    >
+      微信一键登录
+    </button>
+    <button
+      class="login-btn"
+      wx:else
+      loading="{{loading}}"
+      type="primary"
+    >
+      登录中...
+    </button>
+    <view class="tips">登录即代表同意用户协议和隐私政策</view>
+  </view>
+</view>

@@ -3,9 +3,12 @@ const app = getApp()
 
 Page({
   data: {
+    userInfo: {},
+    userStatus: '',
     messages: [],
     inputValue: '',
     loading: false,
+    hasShownWheelHint: false,
     isWheelOpen: false,
     wheelRotation: 0,
     wheelResult: null,
@@ -21,7 +24,22 @@ Page({
   },
 
   onLoad() {
-    this.addBotMessage('你好！我来帮你决定今天吃什么 🍜')
+    // 检查登录状态
+    if (!app.checkLogin() && !app.restoreLogin()) {
+      wx.redirectTo({
+        url: '/pages/login/login'
+      })
+      return
+    }
+
+    // 加载用户信息
+    this.loadUserInfo()
+
+    // 欢迎消息
+    const nickname = (app.globalData.userInfo && app.globalData.userInfo.nickname) || '微信用户'
+    this.addBotMessage(`你好，${nickname}！我来帮你决定今天吃什么 🍜`)
+
+    // 请求定位
     this.requestLocation()
   },
 
@@ -29,9 +47,76 @@ Page({
     // 页面显示时绘制转盘
     if (this.data.isWheelOpen) {
       setTimeout(() => {
-        this.drawWheel()
+        this.initWheelCanvas(() => {
+          this.drawWheel(this.currentWheelRotation || 0)
+        })
       }, 100)
     }
+  },
+
+  // 加载用户信息
+  loadUserInfo() {
+    const userInfo = app.globalData.userInfo || {}
+    this.setData({ userInfo })
+
+    // 获取用户状态（如果有）
+    this.getUserProfile()
+  },
+
+  // 获取用户画像
+  getUserProfile() {
+    wx.request({
+      url: `${app.globalData.apiUrl}/api/user/profile`,
+      method: 'GET',
+      header: {
+        'Authorization': `Bearer ${app.globalData.token}`
+      },
+      success: (res) => {
+        if (res.statusCode === 200) {
+          const profile = res.data
+
+          // 更新用户状态显示
+          if (profile.current_status && profile.current_status.health_goal) {
+            const goal = profile.current_status.health_goal
+            const expiresAt = profile.current_status.expires_at
+
+            // 计算剩余天数
+            if (expiresAt) {
+              const now = new Date()
+              const expireDate = new Date(expiresAt)
+              const daysLeft = Math.ceil((expireDate - now) / (1000 * 60 * 60 * 24))
+
+              if (daysLeft > 0) {
+                this.setData({
+                  userStatus: `${goal}中 💪 (还剩${daysLeft}天)`
+                })
+              } else {
+                this.setData({
+                  userStatus: `${goal}目标已到期`
+                })
+              }
+            } else {
+              this.setData({
+                userStatus: `${goal}中 💪`
+              })
+            }
+          }
+        }
+      },
+      fail: (err) => {
+        console.error('获取用户画像失败:', err)
+      }
+    })
+  },
+
+  // 打开设置
+  onOpenSettings() {
+    wx.showToast({
+      title: '设置功能开发中',
+      icon: 'none'
+    })
+    // TODO: 跳转到设置页面
+    // wx.navigateTo({ url: '/pages/settings/settings' })
   },
 
   // 请求定位
@@ -44,10 +129,13 @@ Page({
           lat: res.latitude,
           lng: res.longitude
         }
-        that.addBotMessage('已获取你的位置！你可以：\n1️⃣ 直接告诉我想吃什么（如"火锅"）\n2️⃣ 点击下方 🎰 试试手气 随机决定', [{
-          type: 'wheel',
-          label: '🎰 试试手气'
-        }])
+        if (!that.data.hasShownWheelHint) {
+          that.addBotMessage('已获取你的位置！直接告诉我想吃什么，比如火锅、日料；拿不定主意的话，也可以试试手气。', [{
+            label: '🎰 试试手气',
+            action: 'random_wheel'
+          }])
+          that.setData({ hasShownWheelHint: true })
+        }
       },
       fail() {
         wx.showModal({
@@ -64,15 +152,53 @@ Page({
     })
   },
 
+  // 获取真机上 canvas 的实际显示尺寸，避免 rpx 缩放后绘制区域被裁剪。
+  initWheelCanvas(callback) {
+    wx.createSelectorQuery()
+      .in(this)
+      .select('#wheelCanvas')
+      .boundingClientRect((rect) => {
+        if (rect && rect.width && rect.height) {
+          this.wheelCanvasSize = {
+            width: Math.floor(rect.width),
+            height: Math.floor(rect.height)
+          }
+        }
+
+        if (callback) {
+          callback()
+        }
+      })
+      .exec()
+  },
+
   // 绘制转盘
-  drawWheel() {
+  drawWheel(rotationDeg = 0) {
     const ctx = wx.createCanvasContext('wheelCanvas', this)
-    const centerX = 125
-    const centerY = 125
-    const radius = 120
+    const canvasSize = this.wheelCanvasSize || { width: 250, height: 215 }
+    const width = canvasSize.width
+    const height = canvasSize.height
+    const scale = Math.min(width / 250, height / 215)
+    const padding = 8 * scale
+    const pointerWidth = 34 * scale
+    const pointerGap = 8 * scale
+    const pointerBaseX = width - padding
+    const pointerTipX = pointerBaseX - pointerWidth
+    const wheelLeft = padding
+    const wheelRight = pointerTipX - pointerGap
+    const centerX = (wheelLeft + wheelRight) / 2
+    const centerY = height / 2
+    const radius = Math.min((wheelRight - wheelLeft) / 2, centerY - padding)
+    const rotationRad = rotationDeg * Math.PI / 180
 
     const categories = this.data.categories
     const anglePerSection = (2 * Math.PI) / categories.length
+
+    ctx.clearRect(0, 0, width, height)
+    ctx.save()
+    ctx.translate(centerX, centerY)
+    ctx.rotate(rotationRad)
+    ctx.translate(-centerX, -centerY)
 
     // 绘制扇形
     categories.forEach((category, index) => {
@@ -88,7 +214,7 @@ Page({
 
       // 绘制边框
       ctx.setStrokeStyle('#fff')
-      ctx.setLineWidth(2)
+      ctx.setLineWidth(Math.max(1, 2 * scale))
       ctx.stroke()
 
       // 绘制 Emoji 和文字
@@ -99,33 +225,91 @@ Page({
 
       // 绘制 Emoji（加大字号）
       ctx.setFillStyle('#fff')
-      ctx.setFontSize(24)
+      ctx.setFontSize(Math.max(18, 24 * scale))
       ctx.setTextAlign('center')
       ctx.setTextBaseline('middle')
-      ctx.fillText(category.emoji, textX, textY - 12)
+      ctx.fillText(category.emoji, textX, textY - 12 * scale)
 
       // 绘制文字标签
-      ctx.setFontSize(14)
-      ctx.fillText(category.label, textX, textY + 12)
+      ctx.setFontSize(Math.max(11, 14 * scale))
+      ctx.fillText(category.label, textX, textY + 12 * scale)
     })
 
     // 绘制中心圆
     ctx.beginPath()
-    ctx.arc(centerX, centerY, 20, 0, 2 * Math.PI)
+    ctx.arc(centerX, centerY, Math.max(16, 20 * scale), 0, 2 * Math.PI)
     ctx.setFillStyle('#FFD700')
     ctx.fill()
     ctx.setStrokeStyle('#fff')
-    ctx.setLineWidth(3)
+    ctx.setLineWidth(Math.max(2, 3 * scale))
     ctx.stroke()
 
     // 绘制中心文字
     ctx.setFillStyle('#fff')
-    ctx.setFontSize(16)
+    ctx.setFontSize(Math.max(13, 16 * scale))
     ctx.setTextAlign('center')
     ctx.setTextBaseline('middle')
     ctx.fillText('转', centerX, centerY)
 
+    ctx.restore()
+
+    // 指针画在 canvas 内的右侧留白区，避免盖住转盘圆面。
+    const pointerHalfHeight = 18 * scale
+
+    ctx.beginPath()
+    ctx.moveTo(pointerTipX, centerY)
+    ctx.lineTo(pointerBaseX, centerY - pointerHalfHeight)
+    ctx.lineTo(pointerBaseX, centerY + pointerHalfHeight)
+    ctx.closePath()
+    ctx.setFillStyle('#FF6B6B')
+    ctx.fill()
+    ctx.setStrokeStyle('#fff')
+    ctx.setLineWidth(Math.max(1, 2 * scale))
+    ctx.stroke()
+
     ctx.draw()
+  },
+
+  clearWheelSpinTimer() {
+    if (this.wheelSpinTimer) {
+      clearTimeout(this.wheelSpinTimer)
+      this.wheelSpinTimer = null
+    }
+  },
+
+  easeOutCubic(progress) {
+    return 1 - Math.pow(1 - progress, 3)
+  },
+
+  animateWheel(fromRotation, toRotation, onComplete) {
+    const duration = 3500
+    const startTime = Date.now()
+
+    this.clearWheelSpinTimer()
+
+    const tick = () => {
+      const elapsed = Date.now() - startTime
+      const progress = Math.min(elapsed / duration, 1)
+      const easedProgress = this.easeOutCubic(progress)
+      const rotation = fromRotation + (toRotation - fromRotation) * easedProgress
+
+      this.currentWheelRotation = rotation
+      this.drawWheel(rotation)
+
+      if (progress < 1) {
+        this.wheelSpinTimer = setTimeout(tick, 16)
+        return
+      }
+
+      this.wheelSpinTimer = null
+      this.currentWheelRotation = toRotation
+      this.setData({ wheelRotation: toRotation })
+      if (onComplete) {
+        onComplete()
+      }
+    }
+
+    tick()
   },
 
   // 添加 Bot 消息
@@ -204,20 +388,41 @@ Page({
     wx.request({
       url: `${app.globalData.apiUrl}/api/chat`,
       method: 'POST',
+      header: {
+        'Authorization': `Bearer ${app.globalData.token}`,
+        'Content-Type': 'application/json'
+      },
       data: {
-        message,
-        session_id: app.globalData.sessionId,
-        lat: app.globalData.userLocation.lat,
-        lng: app.globalData.userLocation.lng
+        conversation_id: app.globalData.conversationId,
+        message: message,
+        location: {
+          lat: app.globalData.userLocation.lat,
+          lng: app.globalData.userLocation.lng
+        }
       },
       success: (res) => {
         if (res.statusCode === 200) {
           const data = res.data
-          if (data.type === 'recommendation' && data.data.restaurant) {
-            this.addRestaurantMessage(data.data.restaurant)
+
+          // 根据返回的 type 处理不同的响应
+          if (data.type === 'recommendation' && data.restaurant) {
+            this.addRestaurantMessage(data.restaurant)
           } else if (data.type === 'question') {
-            this.addBotMessage(data.data.message, data.data.actions)
+            this.addBotMessage(data.message, data.actions)
+          } else if (data.type === 'chat') {
+            this.addBotMessage(data.message)
+          } else if (data.type === 'clarification') {
+            this.addBotMessage(data.message, data.actions)
           }
+        } else if (res.statusCode === 401) {
+          // token 过期，重新登录
+          wx.showToast({
+            title: '登录已过期，请重新登录',
+            icon: 'none'
+          })
+          setTimeout(() => {
+            app.logout()
+          }, 1500)
         } else {
           this.addBotMessage('抱歉，推荐失败了，请稍后再试')
         }
@@ -240,6 +445,9 @@ Page({
 
   // 打开转盘
   onOpenWheel() {
+    this.clearWheelSpinTimer()
+    this.currentWheelRotation = 0
+
     this.setData({
       isWheelOpen: true,
       wheelRotation: 0,
@@ -247,16 +455,48 @@ Page({
     }, () => {
       // 延迟绘制，确保 Canvas 已渲染
       setTimeout(() => {
-        this.drawWheel()
+        this.initWheelCanvas(() => {
+          this.drawWheel(0)
+        })
       }, 100)
     })
   },
 
+  onMessageAction(e) {
+    const action = e.currentTarget.dataset.action
+    const value = e.currentTarget.dataset.value
+
+    if (action === 'random_wheel') {
+      this.onOpenWheel()
+      return
+    }
+
+    if (action === 'change_same' && value) {
+      this.addUserMessage(`换一家${value}`)
+      this.chatRequest(value)
+      return
+    }
+
+    if (action === 'change_category') {
+      wx.showToast({
+        title: '告诉我想吃的类型吧',
+        icon: 'none'
+      })
+      return
+    }
+
+    if (action === 'request_location') {
+      this.requestLocation()
+    }
+  },
+
   // 关闭转盘
   onCloseWheel() {
+    this.clearWheelSpinTimer()
     this.setData({
       isWheelOpen: false,
-      wheelResult: null
+      wheelResult: null,
+      loading: false
     })
   },
 
@@ -288,19 +528,24 @@ Page({
     const extraSpins = 5 + Math.floor(Math.random() * 3)
     const totalRotation = extraSpins * 360 + targetAngle
 
-    this.setData({
-      loading: true,
-      wheelRotation: totalRotation
-    })
+    const fromRotation = this.currentWheelRotation || 0
 
-    // 播放旋转音效（如果有）
-    // wx.playBackgroundAudio({ dataUrl: 'sound.mp3' })
+    const startSpin = () => {
+      this.setData({
+        loading: true
+      })
 
-    // 3.5秒后停止
-    setTimeout(() => {
-      // 调用推荐 API
-      this.recommendRequest(selectedCategory.label)
-    }, 3500)
+      this.animateWheel(fromRotation, totalRotation, () => {
+        this.recommendRequest(selectedCategory.label)
+      })
+    }
+
+    if (!this.wheelCanvasSize) {
+      this.initWheelCanvas(startSpin)
+      return
+    }
+
+    startSpin()
   },
 
   // 调用推荐 API
@@ -308,6 +553,10 @@ Page({
     wx.request({
       url: `${app.globalData.apiUrl}/api/recommend`,
       method: 'POST',
+      header: {
+        'Authorization': `Bearer ${app.globalData.token}`,
+        'Content-Type': 'application/json'
+      },
       data: {
         keyword,
         lat: app.globalData.userLocation.lat,
@@ -319,6 +568,14 @@ Page({
           this.setData({
             wheelResult: res.data.restaurant
           })
+        } else if (res.statusCode === 401) {
+          wx.showToast({
+            title: '登录已过期，请重新登录',
+            icon: 'none'
+          })
+          setTimeout(() => {
+            app.logout()
+          }, 1500)
         } else {
           wx.showToast({
             title: '推荐失败',
@@ -342,25 +599,63 @@ Page({
 
   // 转盘换一个
   onWheelChangeAnother() {
-    // 重置旋转角度为0
+    this.clearWheelSpinTimer()
+    this.currentWheelRotation = 0
+
     this.setData({
       wheelResult: null,
       wheelRotation: 0
     }, () => {
       setTimeout(() => {
-        this.drawWheel()
+        this.initWheelCanvas(() => {
+          this.drawWheel(0)
+        })
       }, 100)
     })
   },
 
   // 导航到餐厅
   onNavigate(e) {
-    const { lat, lng, name } = e.currentTarget.dataset
+    const { lat, lng, name, address } = e.currentTarget.dataset
+    const latitude = Number(lat)
+    const longitude = Number(lng)
+
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || (latitude === 0 && longitude === 0)) {
+      wx.showToast({
+        title: '暂无餐厅定位',
+        icon: 'none'
+      })
+      return
+    }
+
     wx.openLocation({
-      latitude: parseFloat(lat),
-      longitude: parseFloat(lng),
+      latitude,
+      longitude,
       name: name,
-      scale: 15
+      address: address || '',
+      scale: 18,
+      fail: (err) => {
+        console.error('打开地图失败:', err)
+        wx.showToast({
+          title: '打开地图失败',
+          icon: 'none'
+        })
+      }
+    })
+  },
+
+  // 前往个人中心
+  goToProfile() {
+    wx.navigateTo({
+      url: '/pages/profile/profile'
+    })
+  },
+
+  // 打开设置（预留）
+  onOpenSettings() {
+    wx.showToast({
+      title: '功能开发中',
+      icon: 'none'
     })
   }
 })

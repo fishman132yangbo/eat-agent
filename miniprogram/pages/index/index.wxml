@@ -1,5 +1,21 @@
 <!--pages/index/index.wxml-->
 <view class="container">
+  <!-- 顶部用户信息栏 -->
+  <view class="header">
+    <view class="user-info">
+      <image wx:if="{{userInfo.avatar}}" class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view wx:else class="user-avatar user-avatar-placeholder">微</view>
+      <view class="user-details">
+        <text class="user-name">{{userInfo.nickname || '用户'}}</text>
+        <text class="user-status" wx:if="{{userStatus}}">{{userStatus}}</text>
+      </view>
+    </view>
+    <view class="header-actions">
+      <view class="icon-btn" bindtap="goToProfile">👤</view>
+      <view class="icon-btn" bindtap="onOpenSettings">⚙️</view>
+    </view>
+  </view>
+
   <!-- 消息列表 -->
   <scroll-view id="messages" class="messages" scroll-y="true" scroll-into-view="{{scrollIntoView}}">
     <view wx:for="{{messages}}" wx:key="index" class="message-item">
@@ -37,6 +53,7 @@
               data-lat="{{item.restaurant.location ? item.restaurant.location.lat : 0}}"
               data-lng="{{item.restaurant.location ? item.restaurant.location.lng : 0}}"
               data-name="{{item.restaurant.name}}"
+              data-address="{{item.restaurant.address}}"
               bindtap="onNavigate"
             >
               📍 导航
@@ -54,7 +71,9 @@
             wx:key="index"
             wx:for-item="action"
             class="btn-secondary action-btn-small"
-            bindtap="onOpenWheel"
+            data-action="{{action.action}}"
+            data-value="{{action.value}}"
+            bindtap="onMessageAction"
           >
             {{action.label}}
           </button>
@@ -94,12 +113,9 @@
       <view wx:if="{{!wheelResult}}" class="wheel-container">
         <!-- Canvas 转盘 -->
         <view class="wheel-wrapper">
-          <view class="wheel-canvas-wrapper" style="transform: rotate({{wheelRotation}}deg);">
+          <view class="wheel-canvas-wrapper">
             <canvas canvas-id="wheelCanvas" id="wheelCanvas" class="wheel-canvas"></canvas>
           </view>
-
-          <!-- 指针 -->
-          <view class="wheel-pointer"></view>
         </view>
 
         <button
@@ -137,6 +153,7 @@
             data-lat="{{wheelResult.location ? wheelResult.location.lat : 0}}"
             data-lng="{{wheelResult.location ? wheelResult.location.lng : 0}}"
             data-name="{{wheelResult.name}}"
+            data-address="{{wheelResult.address}}"
             bindtap="onNavigate"
           >
             📍 导航

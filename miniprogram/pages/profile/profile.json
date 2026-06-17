@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "个人中心",
+  "navigationBarBackgroundColor": "#FF6B6B",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F5F5F5",
+  "backgroundTextStyle": "light",
+  "enablePullDownRefresh": true
+}

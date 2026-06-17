@@ -1,0 +1,226 @@
+/* 健康目标设置页样式 */
+.status-container {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+/* 当前状态显示 */
+.current-status {
+  margin-bottom: 20rpx;
+}
+
+.status-card {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(255, 107, 107, 0.2);
+}
+
+.status-icon {
+  font-size: 50rpx;
+  margin-right: 20rpx;
+}
+
+.status-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.status-goal {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+
+.status-time {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.clear-btn {
+  padding: 10rpx 24rpx;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 30rpx;
+  color: #fff;
+  font-size: 24rpx;
+}
+
+/* 通用区块 */
+.section {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+/* 健康目标列表 */
+.goal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx;
+  background-color: #F8F8F8;
+  border-radius: 15rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.goal-item.selected {
+  background-color: #FFF0F0;
+  border-color: #FF6B6B;
+}
+
+.goal-emoji {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.goal-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.check-icon {
+  font-size: 32rpx;
+  color: #FF6B6B;
+  font-weight: bold;
+}
+
+/* 饮食限制列表 */
+.restriction-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.restriction-item {
+  padding: 15rpx 30rpx;
+  background-color: #F8F8F8;
+  border-radius: 30rpx;
+  border: 2rpx solid transparent;
+  font-size: 26rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.restriction-item.selected {
+  background-color: #FFF0F0;
+  border-color: #FF6B6B;
+  color: #FF6B6B;
+}
+
+/* 持续时间列表 */
+.duration-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.duration-item {
+  flex: 1;
+  min-width: 160rpx;
+  padding: 20rpx;
+  background-color: #F8F8F8;
+  border-radius: 15rpx;
+  border: 2rpx solid transparent;
+  text-align: center;
+  font-size: 26rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.duration-item.selected {
+  background-color: #FFF0F0;
+  border-color: #FF6B6B;
+  color: #FF6B6B;
+}
+
+/* 备注输入 */
+.note-input {
+  width: 100%;
+  min-height: 150rpx;
+  padding: 20rpx;
+  background-color: #F8F8F8;
+  border-radius: 15rpx;
+  font-size: 26rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.note-count {
+  display: block;
+  margin-top: 10rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 按钮组 */
+.button-group {
+  padding: 0 10rpx;
+  margin-top: 20rpx;
+}
+
+.save-btn {
+  width: 100%;
+  height: 90rpx;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  color: #fff;
+  font-size: 32rpx;
+  border-radius: 45rpx;
+  border: none;
+  box-shadow: 0 4rpx 20rpx rgba(255, 107, 107, 0.3);
+}
+
+.save-btn[disabled] {
+  background: #ccc;
+  box-shadow: none;
+}
+
+/* 说明提示 */
+.tips {
+  background-color: #FFF9E6;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-top: 20rpx;
+}
+
+.tips-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #FF6B6B;
+  margin-bottom: 15rpx;
+}
+
+.tips-text {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 8rpx;
+}
+
+.tips-text:last-child {
+  margin-bottom: 0;
+}

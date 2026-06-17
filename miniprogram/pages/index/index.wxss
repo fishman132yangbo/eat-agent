@@ -6,6 +6,65 @@
   background-color: #F5F5F5;
 }
 
+/* 顶部用户信息栏 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.2);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.user-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.user-status {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.header-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.icon-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  font-size: 36rpx;
+}
+
 /* 消息列表 */
 .messages {
   flex: 1;
@@ -172,10 +231,14 @@
 
 .wheel-content {
   position: relative;
-  width: 90%;
-  max-width: 600rpx;
-  max-height: 80vh;
+  width: 92vw;
+  max-width: 640rpx;
+  max-height: 86vh;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 24rpx 20rpx 28rpx;
   overflow-y: auto;
+  overflow-x: hidden;
   z-index: 1001;
 }
 
@@ -183,7 +246,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 32rpx;
+  margin-bottom: 20rpx;
 }
 
 .wheel-title {
@@ -208,15 +271,14 @@
 .wheel-wrapper {
   position: relative;
   width: 500rpx;
-  height: 500rpx;
-  margin: 40rpx 0;
+  height: 430rpx;
+  margin: 20rpx auto 24rpx;
 }
 
 .wheel-canvas-wrapper {
   width: 100%;
   height: 100%;
   transform-origin: center center;
-  transition: transform 3.5s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 .wheel-canvas {
@@ -224,25 +286,11 @@
   height: 100%;
 }
 
-.wheel-pointer {
-  position: absolute;
-  top: 50%;
-  right: -50rpx;
-  transform: translateY(-50%);
-  width: 0;
-  height: 0;
-  border-top: 30rpx solid transparent;
-  border-bottom: 30rpx solid transparent;
-  border-right: 50rpx solid #FF6B6B;
-  z-index: 10;
-  filter: drop-shadow(-4rpx 0 8rpx rgba(0,0,0,0.3));
-}
-
 .wheel-spin-btn {
   width: 100%;
-  height: 80rpx;
-  line-height: 80rpx;
-  font-size: 32rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 30rpx;
   font-weight: bold;
 }
 

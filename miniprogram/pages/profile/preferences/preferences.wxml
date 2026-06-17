@@ -1,0 +1,145 @@
+<!-- 口味偏好管理页 -->
+<view class="preferences-container">
+  <!-- 喜欢的类型 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="icon">❤️</text>
+        <text>喜欢的类型</text>
+      </view>
+      <text class="hint">推荐时优先考虑</text>
+    </view>
+
+    <view class="category-list">
+      <view
+        wx:for="{{allCategories}}"
+        wx:key="*this"
+        class="category-item {{favoriteCategories.includes(item) ? 'selected-like' : ''}}"
+        bindtap="toggleFavorite"
+        data-category="{{item}}"
+      >
+        <text>{{item}}</text>
+        <text wx:if="{{favoriteCategories.includes(item)}}" class="check">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 不吃的类型 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="icon">🚫</text>
+        <text>不吃的类型</text>
+      </view>
+      <text class="hint">绝不推荐</text>
+    </view>
+
+    <view class="category-list">
+      <view
+        wx:for="{{allCategories}}"
+        wx:key="*this"
+        class="category-item {{avoidCategories.includes(item) ? 'selected-avoid' : ''}} {{favoriteCategories.includes(item) ? 'disabled' : ''}}"
+        bindtap="toggleAvoid"
+        data-category="{{item}}"
+      >
+        <text>{{item}}</text>
+        <text wx:if="{{avoidCategories.includes(item)}}" class="check">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 辣度偏好 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="icon">🌶️</text>
+        <text>辣度偏好</text>
+      </view>
+    </view>
+
+    <view class="spicy-list">
+      <view
+        wx:for="{{spicyLevels}}"
+        wx:key="value"
+        class="spicy-item {{spicyLevel === item.value ? 'selected' : ''}}"
+        bindtap="selectSpicy"
+        data-level="{{item.value}}"
+      >
+        <text class="spicy-emoji">{{item.emoji}}</text>
+        <text class="spicy-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格区间 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="icon">💰</text>
+        <text>价格区间</text>
+      </view>
+      <text class="hint">人均 {{priceRange[0]}} - {{priceRange[1]}} 元</text>
+    </view>
+
+    <view class="slider-container">
+      <text class="slider-label">最低：{{priceRange[0]}} 元</text>
+      <slider
+        min="10"
+        max="200"
+        step="10"
+        value="{{priceRange[0]}}"
+        activeColor="#FF6B6B"
+        bindchange="onMinPriceChange"
+      />
+
+      <text class="slider-label">最高：{{priceRange[1]}} 元</text>
+      <slider
+        min="10"
+        max="500"
+        step="10"
+        value="{{priceRange[1]}}"
+        activeColor="#FF6B6B"
+        bindchange="onMaxPriceChange"
+      />
+    </view>
+  </view>
+
+  <!-- 距离容忍度 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="icon">📍</text>
+        <text>愿意走的距离</text>
+      </view>
+      <text class="hint">{{distanceText}}</text>
+    </view>
+
+    <view class="distance-list">
+      <view
+        wx:for="{{distances}}"
+        wx:key="value"
+        class="distance-item {{distanceTolerance === item.value ? 'selected' : ''}}"
+        bindtap="selectDistance"
+        data-distance="{{item.value}}"
+      >
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="button-group">
+    <button class="save-btn" bindtap="savePreferences" disabled="{{saving}}">
+      {{saving ? '保存中...' : '保存偏好'}}
+    </button>
+    <button class="reset-btn" bindtap="resetPreferences">重置为默认</button>
+  </view>
+
+  <!-- 说明 -->
+  <view class="tips">
+    <text class="tips-title">💡 偏好优先级</text>
+    <text class="tips-text">1. 不吃的类型 > 健康目标 > 喜欢的类型</text>
+    <text class="tips-text">2. 喜欢的类型会优先推荐，但不是硬性要求</text>
+    <text class="tips-text">3. 不吃的类型绝对不会推荐</text>
+  </view>
+</view>

@@ -1,0 +1,277 @@
+/* 个人中心页样式 */
+.profile-container {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 107, 107, 0.2);
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  margin-right: 30rpx;
+}
+
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 10rpx;
+}
+
+.usage-days {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 通用卡片样式 */
+.section-card {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-title .icon {
+  font-size: 40rpx;
+  margin-right: 10rpx;
+}
+
+.arrow {
+  font-size: 32rpx;
+  color: #999;
+}
+
+/* 当前状态 */
+.status-content {
+  padding: 20rpx 0;
+}
+
+.status-active {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.status-goal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.goal-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF6B6B;
+}
+
+.goal-emoji {
+  font-size: 40rpx;
+}
+
+.status-time {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.status-time .expired {
+  color: #FF6B6B;
+}
+
+.restrictions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 26rpx;
+}
+
+.restriction-label {
+  color: #666;
+  margin-right: 10rpx;
+}
+
+.restriction-tags {
+  color: #FF6B6B;
+}
+
+.status-empty, .taste-empty {
+  padding: 30rpx 0;
+  text-align: center;
+}
+
+.empty-text {
+  display: block;
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.empty-hint {
+  display: block;
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+/* 我的口味 */
+.taste-content {
+  padding: 10rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.taste-group {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.taste-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-right: 15rpx;
+  line-height: 50rpx;
+  flex-shrink: 0;
+}
+
+.taste-tags {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.tag {
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+}
+
+.tag-like {
+  background-color: #FFF0F0;
+  color: #FF6B6B;
+}
+
+.tag-avoid {
+  background-color: #F5F5F5;
+  color: #999;
+}
+
+.taste-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 数据统计 */
+.stats-content {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #FF6B6B;
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background-color: #E5E5E5;
+}
+
+.most-visited {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F0F0F0;
+  text-align: center;
+  font-size: 26rpx;
+}
+
+.most-visited-label {
+  color: #666;
+  margin-right: 10rpx;
+}
+
+.most-visited-value {
+  color: #FF6B6B;
+  font-weight: bold;
+}
+
+/* 菜单项 */
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.menu-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.menu-divider {
+  height: 1rpx;
+  background-color: #F0F0F0;
+  margin: 10rpx 0;
+}

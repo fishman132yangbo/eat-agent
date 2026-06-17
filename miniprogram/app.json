@@ -1,6 +1,10 @@
 {
   "pages": [
-    "pages/index/index"
+    "pages/login/login",
+    "pages/index/index",
+    "pages/profile/profile",
+    "pages/profile/status/status",
+    "pages/profile/preferences/preferences"
   ],
   "window": {
     "navigationBarTitleText": "今天吃什么",

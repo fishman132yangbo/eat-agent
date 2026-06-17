@@ -60,6 +60,10 @@ class MapService:
                             "type": poi.get("type", ""),
                         })
                     return restaurants
+                elif data.get("status") == "1" and not data.get("pois"):
+                    # 状态码正常但没有结果
+                    print(f"⚠️ 高德地图 API: 附近没有找到餐厅")
+                    return []
                 else:
                     error_msg = data.get("info", "未知错误")
                     print(f"❌ 高德地图 API 返回错误: {error_msg}")
